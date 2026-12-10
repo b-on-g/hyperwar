@@ -52,6 +52,49 @@
 			<circle cy="-30" r="3" fill="#facc15" stroke="none"/>
 		</g>
 
+		<g id="flag_us">
+			<line y2="-32" stroke="#cbd5e1" stroke-width="1.5"/>
+			<g transform="translate(0 -32)">
+				<rect width="24" height="14" fill="#fff"/>
+				<g fill="#dc2626">
+					<rect width="24" height="2"/>
+					<rect y="4" width="24" height="2"/>
+					<rect y="8" width="24" height="2"/>
+					<rect y="12" width="24" height="2"/>
+				</g>
+				<rect width="10" height="8" fill="#1e3a8a"/>
+				<g fill="#fff">
+					<circle cx="2.5" cy="2" r=".6"/>
+					<circle cx="5" cy="2" r=".6"/>
+					<circle cx="7.5" cy="2" r=".6"/>
+					<circle cx="3.8" cy="4" r=".6"/>
+					<circle cx="6.2" cy="4" r=".6"/>
+					<circle cx="2.5" cy="6" r=".6"/>
+					<circle cx="5" cy="6" r=".6"/>
+					<circle cx="7.5" cy="6" r=".6"/>
+				</g>
+			</g>
+		</g>
+
+		<g id="flag_ru">
+			<line y2="-32" stroke="#cbd5e1" stroke-width="1.5"/>
+			<g transform="translate(0 -32)">
+				<rect width="24" height="5" fill="#fff"/>
+				<rect y="5" width="24" height="5" fill="#1d4ed8"/>
+				<rect y="10" width="24" height="5" fill="#dc2626"/>
+			</g>
+		</g>
+
+		<g id="flag_ir">
+			<line y2="-32" stroke="#cbd5e1" stroke-width="1.5"/>
+			<g transform="translate(0 -32)">
+				<rect width="24" height="5" fill="#16a34a"/>
+				<rect y="5" width="24" height="5" fill="#fff"/>
+				<rect y="10" width="24" height="5" fill="#dc2626"/>
+				<circle cx="12" cy="7.5" r="1.8" fill="none" stroke="#dc2626" stroke-width=".9"/>
+			</g>
+		</g>
+
 	</defs>
 
 	<rect width="800" height="450" fill="#05070f"/>
@@ -115,6 +158,10 @@
 			<line x1="471.5" y1="215.2" x2="459.1" y2="299.3"/>
 		</g>
 	</g>
+
+	<use href="#flag_us" xlink:href="#flag_us" transform="translate(108 318) rotate(-37)"/>
+	<use href="#flag_ir" xlink:href="#flag_ir" transform="translate(432 221) rotate(4)"/>
+	<use href="#flag_ru" xlink:href="#flag_ru" transform="translate(692 318) rotate(37) scale(-1 1)"/>
 
 	<g transform="translate(150 290) rotate(-31)" fill="#1e293b">
 		<use href="#laptop" xlink:href="#laptop">
