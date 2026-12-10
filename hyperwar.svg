@@ -72,28 +72,34 @@
 
 	<text x="14" y="20" font-size="12" fill="#64748b">Гипервойны: дроны наносят ответный удар</text>
 
-	<g>
-		<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
-			values="0 0;0 0;0 160;0 160" keyTimes="0;.675;.71;1"/>
+	<g opacity="0">
 		<animate attributeName="opacity" dur="40s" repeatCount="indefinite"
-			values="0;0;1;1;0;0" keyTimes="0;.35;.3625;.70;.71;1"/>
+			values="0;0;1;1;0;0" keyTimes="0;.35;.3575;.70;.71;1"/>
 
-		<g transform="translate(260 165)">
+		<g>
+			<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
+				values="185 262;185 262;260 165;260 165;260 325;260 325" keyTimes="0;.35;.3875;.675;.71;1"/>
 			<use href="#drone" xlink:href="#drone">
 				<animateTransform attributeName="transform" type="translate" dur="2s" repeatCount="indefinite" values="0 -4;0 4;0 -4"/>
 			</use>
 		</g>
-		<g transform="translate(350 135)">
+		<g>
+			<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
+				values="205 255;205 255;350 135;350 135;350 295;350 295" keyTimes="0;.35;.3875;.675;.71;1"/>
 			<use href="#drone" xlink:href="#drone">
 				<animateTransform attributeName="transform" type="translate" dur="2.6s" repeatCount="indefinite" values="0 3;0 -4;0 3"/>
 			</use>
 		</g>
-		<g transform="translate(450 135)">
+		<g>
+			<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
+				values="595 255;595 255;450 135;450 135;450 295;450 295" keyTimes="0;.35;.3875;.675;.71;1"/>
 			<use href="#drone" xlink:href="#drone">
 				<animateTransform attributeName="transform" type="translate" dur="2.3s" repeatCount="indefinite" values="0 -3;0 4;0 -3"/>
 			</use>
 		</g>
-		<g transform="translate(540 165)">
+		<g>
+			<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
+				values="615 262;615 262;540 165;540 165;540 325;540 325" keyTimes="0;.35;.3875;.675;.71;1"/>
 			<use href="#drone" xlink:href="#drone">
 				<animateTransform attributeName="transform" type="translate" dur="1.8s" repeatCount="indefinite" values="0 4;0 -4;0 4"/>
 			</use>
@@ -113,19 +119,19 @@
 	<g transform="translate(150 290) rotate(-31)" fill="#1e293b">
 		<use href="#laptop" xlink:href="#laptop">
 			<animate attributeName="fill" dur="40s" repeatCount="indefinite"
-				values="#1e293b;#1e293b;#fb923c;#fb923c;#1e293b;#1e293b;#fb923c;#fb923c;#1e293b;#1e293b;#fb923c;#fb923c;#1e293b;#1e293b"
-				keyTimes="0;.275;.275;.295;.295;.625;.625;.645;.645;.9525;.9525;.9725;.9725;1"/>
+				values="#1e293b;#1e293b;#fb923c;#fb923c;#1e293b;#1e293b;#fb923c;#fb923c;#1e293b;#1e293b;#fb923c;#fb923c;#1e293b;#1e293b;#fb923c;#fb923c;#1e293b;#1e293b"
+				keyTimes="0;.26;.26;.28;.28;.625;.625;.645;.645;.825;.825;.845;.845;.9725;.9725;.9925;.9925;1"/>
 		</use>
-		<text y="16" font-size="12" fill="#e2e8f0" text-anchor="middle">клиент A</text>
+		<text y="16" font-size="12" fill="#e2e8f0" text-anchor="middle">Алиса</text>
 	</g>
 
 	<g transform="translate(650 290) rotate(31)" fill="#1e293b">
 		<use href="#laptop" xlink:href="#laptop">
 			<animate attributeName="fill" dur="40s" repeatCount="indefinite"
-				values="#1e293b;#1e293b;#2dd4bf;#2dd4bf;#1e293b;#1e293b;#2dd4bf;#2dd4bf;#1e293b;#1e293b;#2dd4bf;#2dd4bf;#1e293b;#1e293b"
-				keyTimes="0;.175;.175;.195;.195;.625;.625;.645;.645;.815;.815;.835;.835;1"/>
+				values="#1e293b;#1e293b;#2dd4bf;#2dd4bf;#1e293b;#1e293b;#2dd4bf;#2dd4bf;#1e293b;#1e293b;#2dd4bf;#2dd4bf;#1e293b;#1e293b;#2dd4bf;#2dd4bf;#1e293b;#1e293b"
+				keyTimes="0;.16;.16;.18;.18;.625;.625;.645;.645;.825;.825;.845;.845;.9725;.9725;.9925;.9925;1"/>
 		</use>
-		<text y="16" font-size="12" fill="#e2e8f0" text-anchor="middle">клиент B</text>
+		<text y="16" font-size="12" fill="#e2e8f0" text-anchor="middle">Боб</text>
 	</g>
 
 	<g transform="translate(368 221)">
@@ -134,14 +140,30 @@
 		<rect x="-4" y="-25" width="8" height="2" fill="#000"/>
 		<rect x="-9" y="-29" width="18" height="2" fill="#111827"/>
 		<rect x="-5" y="-34" width="10" height="5" fill="#111827"/>
-		<text y="14" font-size="11" fill="#fca5a5" text-anchor="middle">шпион</text>
+		<text y="-40" font-size="11" fill="#fca5a5" text-anchor="middle">Ева</text>
 	</g>
 	<rect x="394" y="212" width="12" height="9" fill="#475569"/>
 
-	<g>
+	<g opacity="0">
 		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;.6875;.7;1"/>
 		<use href="#tower" xlink:href="#tower" x="290" y="233"/>
 		<use href="#tower" xlink:href="#tower" x="510" y="233"/>
+	</g>
+
+	<g opacity="0" fill="none" stroke-width="3">
+		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;.7125;.725;1"/>
+		<g stroke="#4ade80">
+			<animate attributeName="stroke" dur="40s" repeatCount="indefinite" values="#4ade80;#4ade80;#ef4444;#ef4444" keyTimes="0;.8375;.8375;1"/>
+			<path d="M290 233 L293.2 246.4 A466 466 0 0 1 506.8 246.4 L510 233"/>
+		</g>
+		<line x1="378" y1="208" x2="372" y2="234" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="3 3"/>
+		<text x="462" y="257" font-size="11" fill="#86efac" stroke="none" text-anchor="middle">интернет</text>
+	</g>
+
+	<g opacity="0" fill="none" stroke-width="3">
+		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;0;1;1" keyTimes="0;.85;.855;.86;.87;1"/>
+		<path d="M290 233 L301.4 281.4 A430 430 0 0 1 498.6 281.4 L510 233" stroke="#4ade80"/>
+		<text x="400" y="296" font-size="11" fill="#86efac" stroke="none" text-anchor="middle">обход</text>
 	</g>
 
 	<line class="link" x1="150" y1="268" y2="80" stroke="#a5b4fc" stroke-width="2" opacity="0">
@@ -161,10 +183,10 @@
 		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.3;.3;1"/>
 		<use href="#sat" xlink:href="#sat"/>
 		<use href="#pkt" xlink:href="#pkt" y="-22" color="#2dd4bf" opacity="0">
-			<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.05;.05;.15;.15;1"/>
+			<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.05;.05;.14;.14;1"/>
 		</use>
 		<use href="#pkt" xlink:href="#pkt" y="-22" color="#fb923c" opacity="0">
-			<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.15;.15;.25;.25;1"/>
+			<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.16;.16;.24;.24;1"/>
 		</use>
 	</g>
 
@@ -203,27 +225,27 @@
 		<line x1="150" y1="268" x2="260" y2="165" opacity="0">
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite"
 				values="0;0;.12;.12;1;1;.12;.12;1;1;.12;.12;0;0"
-				keyTimes="0;.35;.35;.3825;.3825;.4175;.4175;.595;.595;.63;.63;.675;.675;1"/>
+				keyTimes="0;.3875;.3875;.395;.395;.425;.425;.595;.595;.63;.63;.675;.675;1"/>
 		</line>
 		<line x1="260" y1="165" x2="350" y2="135" opacity="0">
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite"
 				values="0;0;.12;.12;1;1;.12;.12;1;1;.12;.12;0;0"
-				keyTimes="0;.35;.35;.445;.445;.475;.475;.57;.57;.6;.6;.675;.675;1"/>
+				keyTimes="0;.3875;.3875;.445;.445;.475;.475;.57;.57;.6;.6;.675;.675;1"/>
 		</line>
 		<line x1="350" y1="135" x2="450" y2="135" opacity="0">
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite"
 				values="0;0;.12;.12;1;1;.12;.12;1;1;.12;.12;0;0"
-				keyTimes="0;.35;.35;.4;.4;.415;.415;.5075;.5075;.5375;.5375;.675;.675;1"/>
+				keyTimes="0;.3875;.3875;.4;.4;.415;.415;.5075;.5075;.5375;.5375;.675;.675;1"/>
 		</line>
 		<line x1="450" y1="135" x2="540" y2="165" opacity="0">
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite"
 				values="0;0;.12;.12;1;1;.12;.12;1;1;.12;.12;0;0"
-				keyTimes="0;.35;.35;.47;.47;.5;.5;.545;.545;.575;.575;.675;.675;1"/>
+				keyTimes="0;.3875;.3875;.47;.47;.5;.5;.545;.545;.575;.575;.675;.675;1"/>
 		</line>
 		<line x1="540" y1="165" x2="650" y2="268" opacity="0">
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite"
 				values="0;0;.12;.12;1;1;.12;.12;1;1;.12;.12;0;0"
-				keyTimes="0;.35;.35;.3825;.3825;.4175;.4175;.595;.595;.63;.63;.675;.675;1"/>
+				keyTimes="0;.3875;.3875;.395;.395;.425;.425;.595;.595;.63;.63;.675;.675;1"/>
 		</line>
 	</g>
 
@@ -237,97 +259,94 @@
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;.9;0;0" keyTimes="0;.665;.665;.7;1"/>
 		</circle>
 	</g>
-	<text x="368" y="178" font-size="12" font-weight="bold" fill="#ef4444" text-anchor="middle" opacity="0">РЭБ
+	<text x="368" y="165" font-size="12" font-weight="bold" fill="#ef4444" text-anchor="middle" opacity="0">РЭБ
 		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.65;.65;.7;.7;1"/>
 	</text>
 
 	<g opacity="0">
-		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;.6875;.7;1"/>
-		<polyline points="290,200 330,120 470,120 510,200" fill="none" stroke-width="3" stroke="#4ade80">
-			<animate attributeName="stroke" dur="40s" repeatCount="indefinite" values="#4ade80;#4ade80;#ef4444;#ef4444" keyTimes="0;.825;.825;1"/>
-			<animate attributeName="stroke-opacity" dur="40s" repeatCount="indefinite" values=".7;.7;.35;.35" keyTimes="0;.825;.825;1"/>
-		</polyline>
-		<text x="430" y="136" font-size="11" fill="#86efac" text-anchor="middle">интернет</text>
-		<line x1="368" y1="195" x2="368" y2="122" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="3 3"/>
-	</g>
-
-	<g opacity="0">
-		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;.825;.84;1"/>
-		<polyline points="290,200 250,50 550,50 510,200" fill="none" stroke-width="3" stroke="#4ade80" stroke-opacity=".7"/>
-		<text x="400" y="68" font-size="11" fill="#86efac" text-anchor="middle">другой маршрут</text>
-	</g>
-
-	<g opacity="0">
-		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.7625;.7625;.82;.82;1"/>
+		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.775;.775;.8325;.8325;1"/>
 		<rect x="380" y="140" width="92" height="22" rx="6" fill="#1f2937" stroke="#fca5a5"/>
 		<text x="426" y="155" font-size="12" fill="#fca5a5" text-anchor="middle">x9#Qf…?? 🤬</text>
 	</g>
 
 	<g opacity="0" stroke="#ef4444" stroke-width="4" stroke-linecap="round">
-		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;.82;.825;1"/>
-		<line x1="390" y1="110" x2="410" y2="130"/>
-		<line x1="410" y1="110" x2="390" y2="130"/>
+		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;.8375;.8375;1"/>
+		<line x1="390" y1="224" x2="410" y2="244"/>
+		<line x1="410" y1="224" x2="390" y2="244"/>
 		<text x="426" y="155" font-size="12" font-weight="bold" fill="#ef4444" stroke="none">БЛОК!</text>
 	</g>
 
 	<g stroke="#facc15" stroke-width="2" class="link">
 		<line x1="150" y1="268" x2="290" y2="203" opacity="0">
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite"
-				values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;.72;.72;.75;.75;.9275;.9275;.9575;.9575;1"/>
+				values="0;0;1;0;1;0;1;1" keyTimes="0;.705;.71;.715;.72;.725;.73;1"/>
 		</line>
 		<line x1="510" y1="203" x2="650" y2="268" opacity="0">
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite"
-				values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;.79;.79;.82;.82;.845;.845;.875;.875;1"/>
+				values="0;0;1;0;1;0;1;1" keyTimes="0;.705;.71;.715;.72;.725;.73;1"/>
 		</line>
 	</g>
 
 	<use href="#pkt" xlink:href="#pkt" color="#2dd4bf" opacity="0">
 		<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
-			values="150 252;150 252;150 58;650 58;650 252;650 252" keyTimes="0;.025;.05;.15;.175;1"/>
+			values="150 252;150 252;150 58;600 58;650 252;650 252" keyTimes="0;.025;.05;.14;.16;1"/>
 		<animate attributeName="opacity" dur="40s" repeatCount="indefinite"
-			values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;.0125;.0125;.05;.05;.15;.15;.1875;.1875;1"/>
+			values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;.0125;.0125;.05;.05;.14;.14;.1725;.1725;1"/>
 	</use>
 	<use href="#pkt" xlink:href="#pkt" color="#fb923c" opacity="0">
 		<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
-			values="650 252;650 252;650 58;150 58;150 252;150 252" keyTimes="0;.125;.15;.25;.275;1"/>
+			values="650 252;650 252;700 58;100 58;150 252;150 252" keyTimes="0;.14;.16;.24;.26;1"/>
 		<animate attributeName="opacity" dur="40s" repeatCount="indefinite"
-			values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;.1125;.1125;.15;.15;.25;.25;.2875;.2875;1"/>
+			values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;.075;.075;.16;.16;.24;.24;.2725;.2725;1"/>
 	</use>
 
 	<use href="#pkt" xlink:href="#pkt" color="#2dd4bf" opacity="0">
 		<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
 			values="150 252;150 252;260 150;260 150;350 120;350 120;450 120;450 120;540 150;540 150;650 252;650 252"
-			keyTimes="0;.3875;.4125;.45;.47;.5125;.5325;.55;.57;.6;.625;1"/>
+			keyTimes="0;.4;.42;.45;.47;.5125;.5325;.55;.57;.6;.625;1"/>
 		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.3625;.3625;.6375;.6375;1"/>
 	</use>
 	<use href="#pkt" xlink:href="#pkt" color="#fb923c" opacity="0">
 		<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
 			values="650 252;650 252;540 150;540 150;450 120;450 120;350 120;350 120;260 150;260 150;150 252;150 252"
-			keyTimes="0;.3875;.4125;.475;.495;.5125;.5325;.575;.595;.6;.625;1"/>
-		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.375;.375;.6375;.6375;1"/>
+			keyTimes="0;.4;.42;.475;.495;.5125;.5325;.575;.595;.6;.625;1"/>
+		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.3625;.3625;.6375;.6375;1"/>
 	</use>
 
 	<use href="#pkt" xlink:href="#pkt" color="#2dd4bf" opacity="0">
 		<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
-			values="150 252;150 252;290 192;330 112;470 112;510 192;650 252;650 252"
-			keyTimes="0;.725;.745;.7575;.7825;.795;.815;1"/>
-		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.7125;.7125;.825;.825;1"/>
+			values="150 252;150 252;290 195;293 241;346 232;400 229;454 232;507 241;510 195;650 252;650 252"
+			keyTimes="0;.745;.76;.7675;.77625;.785;.79375;.8025;.81;.825;1"/>
+		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.7325;.7325;.835;.835;1"/>
 	</use>
 	<use href="#pkt" xlink:href="#pkt" color="#fb923c" opacity="0">
 		<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
-			values="650 252;650 252;510 192;550 42;250 42;290 192;150 252;150 252"
-			keyTimes="0;.85;.87;.8825;.92;.9325;.9525;1"/>
-		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.8375;.8375;.9625;.9625;1"/>
+			values="650 252;650 252;510 195;507 251;454 242;400 239;346 242;293 251;290 195;150 252;150 252"
+			keyTimes="0;.745;.76;.7675;.77625;.785;.79375;.8025;.81;.825;1"/>
+		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.7325;.7325;.835;.835;1"/>
+	</use>
+
+	<use href="#pkt" xlink:href="#pkt" color="#2dd4bf" opacity="0">
+		<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
+			values="150 252;150 252;290 195;301 276;351 268;400 265;449 268;499 276;510 195;650 252;650 252"
+			keyTimes="0;.8875;.9025;.9125;.92125;.93;.93875;.9475;.9575;.9725;1"/>
+		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.875;.875;.9825;.9825;1"/>
+	</use>
+	<use href="#pkt" xlink:href="#pkt" color="#fb923c" opacity="0">
+		<animateTransform attributeName="transform" type="translate" dur="40s" repeatCount="indefinite"
+			values="650 252;650 252;510 195;499 286;449 278;400 275;351 278;301 286;290 195;150 252;150 252"
+			keyTimes="0;.8875;.9025;.9125;.92125;.93;.93875;.9475;.9575;.9725;1"/>
+		<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.875;.875;.9825;.9825;1"/>
 	</use>
 
 	<g font-size="15" fill="#f1f5f9" text-anchor="middle">
-		<text x="400" y="432">I. Прямой связи нет. Спутник забирает пакет и везёт на борту
+		<text x="400" y="432">I. Прямой связи нет. Спутник забирает пакеты и везёт на борту
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;.3375;.3375;1"/>
 		</text>
-		<text x="400" y="432" opacity="0">II. Спутник сбит. Рой дронов: меш рвётся, пакеты ждут на дронах
+		<text x="400" y="432" opacity="0">II. Спутник сбит. Взлетает рой дронов: меш рвётся, пакеты ждут на дронах
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;.3375;.3375;.6875;.6875;1"/>
 		</text>
-		<text x="400" y="432" opacity="0">III. Радио к соседям, дальше интернет. Шпион видит только шифр
+		<text x="400" y="432" opacity="0">III. Радио к соседям, дальше интернет по земле. Ева видит только шифр
 			<animate attributeName="opacity" dur="40s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;.6875;.6875;1"/>
 		</text>
 	</g>
