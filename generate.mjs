@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 
-const T = 46
+const T = 60
 const C = [ 400, 700 ]
 const RS = 610
 const PHI_A = -31.4
@@ -158,18 +158,31 @@ const NODES = {
 	RE: () => polar( -1, 452 ),
 	R2: () => polar( 14, 452 ),
 	T2: () => polar( 14, 514 ),
+	CA: () => polar( -28, coast( -28 ) - 3 ),
+	CB: () => polar( 28, coast( 28 ) - 3 ),
+	CA2: () => polar( -30, coast( -30 ) - 3 ),
+	CB2: () => polar( 30, coast( 30 ) - 3 ),
 }
 const meshPos = ( n, t ) => n === 'A' ? [ 150, 268 ] : n === 'B' ? [ 650, 268 ] : drone( +n[1] - 1, t )
 
 const BLOCK = 36
 const SUB_ON = 37.3
-const RADIO_A = [ [ 29.2, 33.6 ], [ 34.6, 41.4 ], [ 42.4, T ] ]
-const RADIO_B = [ [ 29.2, 29.9 ], [ 31.2, T ] ]
+const CUT = 46.2
+const RADIO_A = [ [ 29.2, 33.6 ], [ 34.6, 41.4 ], [ 42.4, CUT ] ]
+const RADIO_B = [ [ 29.2, 29.9 ], [ 31.2, CUT ] ]
 const CABLE_1 = [ [ 29.2, 30.8 ], [ 32, BLOCK ] ]
 const CABLE_2 = [ [ 29.2, BLOCK ] ]
-const SUB = [ [ SUB_ON, 38.8 ], [ 39.6, T ] ]
-const WIRE = [ [ 28.6, T ] ]
+const SUB = [ [ SUB_ON, 38.8 ], [ 39.6, CUT ] ]
+const WIRE = [ [ 28.6, CUT ] ]
 const SUB_LINE = [ NODES.R1(), ...arc( -14, 14, 405 ), NODES.R2() ]
+const wavy = ( a, b, r, ph ) => {
+	const line = []
+	for( let phi = a; phi <= b + 1e-9; phi += .5 ) line.push( polar( phi, r + 9 * Math.sin( phi * .5 + ph ) ) )
+	return line
+}
+const SEA_1 = [ NODES.CA(), ...wavy( -26, 26, 362, 0 ), NODES.CB() ]
+const SEA_2 = [ NODES.CA2(), ...wavy( -26, 26, 340, 2 ), NODES.CB2() ]
+const SHORE = 47.8, SAIL = 49.6
 
 const EDGES = {}
 const edge = ( a, b, up, dur, path = t => [ NODES[a]( t ), NODES[b]( t ) ] ) => EDGES[ a + '-' + b ] = { a, b, up, dur, path }
@@ -186,6 +199,13 @@ edge( 'RE', 'R2', inside( CABLE_2 ), length( CABLE_2_LINE ) / 130, () => CABLE_2
 edge( 'R1', 'R2', inside( SUB ), length( SUB_LINE ) / 130, () => SUB_LINE )
 edge( 'R2', 'T2', inside( WIRE ), .4 )
 edge( 'T2', 'B', inside( RADIO_B ), .6 )
+const after = from => t => t >= from
+edge( 'A', 'CA', after( SHORE ), 1.2 )
+edge( 'A', 'CA2', after( SHORE ), 1.2 )
+edge( 'CB', 'B', after( SHORE ), 1.2 )
+edge( 'CB2', 'B', after( SHORE ), 1.2 )
+edge( 'CA', 'CB', after( SAIL ), 5.5, () => SEA_1 )
+edge( 'CA2', 'CB2', after( SAIL ), 5.5, () => SEA_2 )
 
 const find = ( a, b ) => EDGES[ a + '-' + b ] ? [ EDGES[ a + '-' + b ], false ] : [ EDGES[ b + '-' + a ], true ]
 
@@ -216,6 +236,8 @@ const PACKETS = [
 	{ color: ORANGE, route: [ 'B', 'T2', 'R2', 'RE', 'R1', 'T1', 'A' ], appear: 29, enc: 29.2, depart: 30, off: [ 0, 6 ] },
 	{ color: CYAN, route: [ 'A', 'T1', 'R1', 'R2', 'T2', 'B' ], appear: 37, enc: 37.2, depart: 38, off: [ 0, -6 ] },
 	{ color: ORANGE, route: [ 'B', 'T2', 'R2', 'R1', 'T1', 'A' ], appear: 37, enc: 37.2, depart: 38, off: [ 0, 6 ] },
+	{ color: CYAN, route: [ 'A', 'CA', 'CB', 'B' ], appear: 47, enc: 47.2, depart: 48.2, usb: true },
+	{ color: ORANGE, route: [ 'B', 'CB2', 'CA2', 'A' ], appear: 47, enc: 47.2, depart: 48.2, usb: true },
 ]
 for( const p of PACKETS ) {
 	Object.assign( p, sim( p.route, p.depart ) )
@@ -301,13 +323,24 @@ o( `<defs>
 		<circle cx="-2.5" r="1" fill="#4ade80"/>
 		<circle cx="1" r="1" fill="#4ade80"/>
 	</g>
+	<g id="usb" class="pkt">
+		<rect x="4" y="-3" width="6" height="6" rx="1" fill="#cbd5e1"/>
+		<rect x="-10" y="-5" width="15" height="10" rx="2" fill="currentColor"/>
+		<path d="M-5.5 -1 v-1.5 a2 2 0 0 1 4 0 v1.5" fill="none" stroke="#0b1020" stroke-width="1.2"/>
+		<rect x="-6.5" y="-1" width="6" height="4" rx=".8" fill="#0b1020"/>
+	</g>
+	<g id="dolphin" fill="#93c5fd" stroke="#1e3a8a" stroke-width=".8">
+		<path d="M-19 1 L-27 -6 L-24 1 L-27 8 Z"/>
+		<path d="M-3 -7 L1 -14 L5 -7 Z"/>
+		<path d="M-20 1 C-12 -9 8 -10 17 -2 L23 0 L17 2 C8 7 -8 8 -20 1 Z"/>
+		<circle cx="13" cy="-2" r="1.2" fill="#0b1020" stroke="none"/>
+	</g>
 </defs>` )
 
 o( `<rect width="800" height="450" fill="#05070f"/>` )
 o( `<g fill="#fff">` )
 for( const [ x, y, r ] of [ [ 40, 60, 1 ], [ 120, 150, 1.2 ], [ 210, 30, 1 ], [ 300, 190, .8 ], [ 460, 20, 1.1 ], [ 560, 90, .9 ], [ 640, 40, 1.3 ], [ 720, 140, 1 ], [ 770, 70, .8 ], [ 90, 230, .9 ], [ 700, 220, 1 ] ] ) o( `\t<circle class="star" cx="${ x }" cy="${ y }" r="${ r }"/>` )
 o( `</g>` )
-o( `<text x="14" y="20" font-size="12" fill="#64748b">Гипервойны: дроны наносят ответный удар</text>` )
 
 o( `<g opacity="0">${ show( [ [ 14, 28.4 ] ] ) }` )
 for( let i = 0; i < 4; ++i ) o( `\t<use href="#drone" xlink:href="#drone">${ animT( 'translate', sample( t => pt( drone( i, t ) ), 14, 28.4 ) ) }</use>` )
@@ -339,16 +372,21 @@ borders.forEach( ( line, i ) => {
 } )
 o( `</g>` )
 
-const cableState = ( wins, from, blocked = Infinity ) => t => t < from ? 'off' : t >= blocked ? 'block' : inside( wins )( t ) ? 'up' : 'down'
-const COLORS = { off: '#4ade80', up: '#4ade80', down: '#64748b', block: '#ef4444' }
-const cable = ( line, fn, width = 3 ) => o( `<polyline fill="none" stroke-width="${ width }" stroke-linejoin="round" points="${ pts( line ) }" opacity="0">${ state( 'opacity', fn, v => v === 'off' ? 0 : v === 'down' ? .6 : 1 ) }${ state( 'stroke', fn, v => COLORS[v] ) }${ state( 'stroke-dasharray', fn, v => v === 'down' ? '3 5' : 'none' ) }</polyline>` )
+const cableState = ( wins, from, blocked = Infinity ) => t => t < from ? 'off' : t >= CUT ? 'cut' : t >= blocked ? 'block' : inside( wins )( t ) ? 'up' : 'down'
+const COLORS = { off: '#4ade80', up: '#4ade80', down: '#64748b', block: '#ef4444', cut: '#ef4444' }
+const DASH = { down: '3 5', cut: '2 7' }
+const cable = ( line, fn, width = 3 ) => o( `<polyline fill="none" stroke-width="${ width }" stroke-linejoin="round" points="${ pts( line ) }" opacity="0">${ state( 'opacity', fn, v => v === 'off' ? 0 : v === 'down' || v === 'cut' ? .6 : 1 ) }${ state( 'stroke', fn, v => COLORS[v] ) }${ state( 'stroke-dasharray', fn, v => DASH[v] ?? 'none' ) }</polyline>` )
 
-const subFn = t => t < 36.5 ? 'off' : t < SUB_ON ? ( Math.floor( t * 6 ) % 2 ? 'up' : 'off' ) : inside( SUB )( t ) ? 'up' : 'down'
+const subFn = t => t < 36.5 ? 'off' : t < SUB_ON ? ( Math.floor( t * 6 ) % 2 ? 'up' : 'off' ) : t >= CUT ? 'cut' : inside( SUB )( t ) ? 'up' : 'down'
 cable( SUB_LINE, subFn )
 cable( [ polar( -14, 480 ), NODES.R1() ], cableState( WIRE, 28.6 ) )
 cable( [ NODES.R2(), polar( 14, 480 ) ], cableState( WIRE, 28.6 ) )
 cable( CABLE_1_LINE, cableState( CABLE_1, 28.6, BLOCK ) )
 cable( CABLE_2_LINE, cableState( CABLE_2, 28.6, BLOCK ) )
+for( const [ phi, r ] of [ [ -14, 466 ], [ -8, 452 ], [ 0, 405 ], [ 8, 452 ], [ 14, 466 ] ] ) {
+	const [ x, y ] = polar( phi, r )
+	o( `<text x="${ rnd( x ) }" y="${ rnd( y + 6 ) }" font-size="16" fill="#fecaca" text-anchor="middle" opacity="0">✂${ show( [ [ CUT, T ] ] ) }</text>` )
+}
 o( `<g opacity="0">${ show( [ [ 28.6, T ] ] ) }` )
 for( const n of [ 'R1', 'RE', 'R2' ] ) o( `\t<use href="#router" xlink:href="#router" transform="translate(${ pt( NODES[n]() ) })"/>` )
 o( `\t<line x1="${ rnd( polar( -4, 484 )[0] ) }" y1="${ rnd( polar( -4, 484 )[1] ) }" x2="${ rnd( NODES.RE()[0] ) }" y2="${ rnd( NODES.RE()[1] - 4 ) }" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="2 3"/>` )
@@ -414,7 +452,7 @@ for( const [ a, b ] of [ [ 'A', 'D1' ], [ 'D1', 'D2' ], [ 'D2', 'D3' ], [ 'D3', 
 }
 o( `</g>` )
 
-const radioFn = wins => t => t < 28.6 ? 0 : t < 29.2 ? Math.floor( t * 8 ) % 2 : inside( wins )( t ) ? 1 : .12
+const radioFn = wins => t => t < 28.6 || t >= CUT ? 0 : t < 29.2 ? Math.floor( t * 8 ) % 2 : inside( wins )( t ) ? 1 : .12
 o( `<g stroke="#facc15" stroke-width="2" class="link">` )
 o( `\t<line x1="${ pt( polar( PHI_A, 506 ) ).replace( ' ', '" y1="' ) }" x2="${ pt( polar( -14, 512 ) ).replace( ' ', '" y2="' ) }" opacity="0">${ state( 'opacity', radioFn( RADIO_A ) ) }</line>` )
 o( `\t<line x1="${ pt( polar( 14, 512 ) ).replace( ' ', '" y1="' ) }" x2="${ pt( polar( PHI_B, 506 ) ).replace( ' ', '" y2="' ) }" opacity="0">${ state( 'opacity', radioFn( RADIO_B ) ) }</line>` )
@@ -468,16 +506,39 @@ o( `<g opacity="0" stroke="#ef4444" stroke-width="4" stroke-linecap="round">${ s
 	<text x="${ rnd( EVE[0] + 30 ) }" y="190" font-size="12" font-weight="bold" fill="#ef4444" stroke="none">БЛОК!</text>
 </g>` )
 
+for( const p of PACKETS.filter( p => p.usb ) ) {
+	const s = p.segs.find( s => s.e?.a.startsWith( 'C' ) && s.e?.b.startsWith( 'C' ) )
+	const face = toPolar( NODES[ s.to ]() )[0] > toPolar( NODES[ s.from ]() )[0] ? 1 : -1
+	const below = q => [ q[0], q[1] + 12 ]
+	const pick = below( NODES[ s.from ]() ), drop = below( NODES[ s.to ]() )
+	const deep = q => polar( toPolar( q )[0] * .8, 335 )
+	const pos = t => t < s.t0 - 1.4 ? deep( pick )
+		: t < s.t0 ? lerp( deep( pick ), pick, ( t - s.t0 + 1.4 ) / 1.4 )
+		: t < s.t1 ? below( packetPos( p, t ) )
+		: t < s.t1 + .6 ? drop
+		: lerp( drop, deep( drop ), Math.min( 1, ( t - s.t1 - .6 ) / 1.4 ) )
+	const angle = t => {
+		const a = pos( t ), b = pos( t + .1 )
+		if( dist( a, b ) < .05 ) return 0
+		return Math.max( -40, Math.min( 40, deg( Math.atan2( ( b[1] - a[1] ) * face, Math.abs( b[0] - a[0] ) ) ) ) )
+	}
+	const from = s.t0 - 1.4, to = s.t1 + 2
+	o( `<g opacity="0">${ show( [ [ from, to ] ] ) }${ animT( 'translate', sample( t => pt( pos( t ) ), from, to ) ) }` )
+	o( `\t<g>${ animT( 'rotate', sample( t => rnd( angle( t ) ), from, to ) ) }<use href="#dolphin" xlink:href="#dolphin" transform="scale(${ face } 1)"/></g>` )
+	o( `</g>` )
+}
+
 for( const p of PACKETS ) {
 	const plain = [ [ p.appear, p.enc + .25 ], [ p.dec + .25, p.hide ] ]
+	const cipher = p.usb ? 'usb' : 'pkt'
 	o( `<g opacity="0">${ show( [ [ p.appear, p.hide ] ] ) }${ animT( 'translate', sample( t => pt( packetPos( p, t ) ), p.appear, p.hide ) ) }` )
 	o( `\t<g opacity="0">${ show( plain ) }
 		<rect x="-9" y="-7" width="18" height="14" rx="2" fill="#f8fafc" stroke="${ p.color }" stroke-width="1.5"/>
 		<path d="M-5 -3 h10 M-5 0 h10 M-5 3 h6" stroke="#64748b" stroke-width="1.2"/>
 	</g>` )
-	o( `\t<use href="#pkt" xlink:href="#pkt" color="${ p.color }" opacity="0">${ show( [ [ p.enc + .25, p.dec + .25 ] ] ) }</use>` )
+	o( `\t<use href="#${ cipher }" xlink:href="#${ cipher }" color="${ p.color }" opacity="0">${ show( [ [ p.enc + .25, p.dec + .25 ] ] ) }</use>` )
 	o( `\t<circle r="4" fill="none" stroke="#fde047" stroke-width="2" opacity="0">${ anim( 'r', [ [ p.enc, 4 ], [ p.enc + .5, 18 ], [ p.dec, 4 ], [ p.dec + .5, 18 ] ] ) }${ anim( 'opacity', [ [ p.enc, 0 ], [ p.enc, 1 ], [ p.enc + .5, 0 ], [ p.dec, 0 ], [ p.dec, 1 ], [ p.dec + .5, 0 ] ] ) }</circle>` )
-	o( `\t<text y="-14" font-size="9" fill="#fde047" text-anchor="middle" opacity="0">шифрует${ show( [ [ p.enc, p.enc + .8 ] ] ) }</text>` )
+	o( `\t<text y="-14" font-size="9" fill="#fde047" text-anchor="middle" opacity="0">${ p.usb ? 'шифрует на флешку' : 'шифрует' }${ show( [ [ p.enc, p.enc + ( p.usb ? 1.2 : .8 ) ] ] ) }</text>` )
 	o( `\t<text y="-14" font-size="9" fill="#fde047" text-anchor="middle" opacity="0">расшифровал${ show( [ [ p.dec, p.dec + 1 ] ] ) }</text>` )
 	o( `</g>` )
 }
@@ -486,7 +547,8 @@ o( `<g font-size="15" fill="#f1f5f9" text-anchor="middle">` )
 for( const [ text, a, b ] of [
 	[ 'I. Прямой связи нет. Спутник забирает шифрованные пакеты и везёт на борту', 0, 13.5 ],
 	[ 'II. Спутник сбит. Взлетает рой дронов: меш рвётся, пакеты ждут на дронах', 13.5, 27.5 ],
-	[ 'III. Радио к соседям, дальше интернет. Связь рвётся, Ева видит только мусор', 27.5, T ],
+	[ 'III. Радио к соседям, дальше интернет. Связь рвётся, Ева видит только мусор', 27.5, 45.6 ],
+	[ 'IV. Все кабели перерезаны. Шифрованная флешка плывёт с дельфинами', 45.6, T ],
 ] ) o( `\t<text x="400" y="436" opacity="0">${ text }${ show( [ [ a, b ] ] ) }</text>` )
 o( `</g>` )
 
